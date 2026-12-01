@@ -1,0 +1,16 @@
+// Merge into your tailnet policy (admin console, Access controls).
+// Only your own devices may reach the node's two brain ports.
+// Replace you@example.com with your Tailscale login.
+{
+  "tagOwners": {
+    "tag:node": ["you@example.com"]
+  },
+  "grants": [
+    {
+      "src": ["you@example.com"],
+      "dst": ["tag:node"],
+      "ip":  ["tcp:8888", "tcp:9999"]
+    }
+    // Keep your existing grants for everything else (for example SSH or file sharing).
+  ]
+}
